@@ -1,0 +1,32 @@
+name: Report a bug
+description: Report something that isn't working as expected in Ægir Field for iPad.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove vessel coordinates, serial numbers, raw telemetry, and personal information. Use [private support](https://ravenforge.no/aegir-field/support/#english) if needed.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Say whether you were using simulation or a real vessel.
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: Ægir Field version
+      placeholder: 0.1.0 (28)
+  - type: input
+    id: setup
+    attributes:
+      label: iPad and setup
+      description: iPad model, iPadOS version, and relevant adapter or autopilot firmware.
