@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Private support
-    url: https://ravenforge.no/aegir-field/support/#english
+    url: https://github.com/hbsagen/aegir-field-feedback/blob/main/SUPPORT.md#feedback-and-contact
     about: Contact support by email for private reports or help without a GitHub account.

@@ -8,7 +8,7 @@ Use this tracker to report a problem or suggest an improvement.
 - [Browse existing reports](https://github.com/hbsagen/aegir-field-feedback/issues)
 
 GitHub issues are public and require a GitHub account. Use
-[Ægir Field support](https://ravenforge.no/aegir-field/support/#english)
+[Ægir Field support](SUPPORT.md)
 for private details or if you prefer email. Remove vessel coordinates,
 serial numbers, raw telemetry and personal information from public reports.
-Reports in English and Norwegian are welcome.
+Reports in English and Norwegian are welcome. [Privacy Policy](PRIVACY.md)
