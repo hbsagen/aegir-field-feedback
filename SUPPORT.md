@@ -1,6 +1,12 @@
-# Ægir Field and Ægir View support
+# Ægir ecosystem support
 
 [Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md)
+
+The Ægir apps work together on a private network. [Explore the Ægir ecosystem](https://hbsagen.github.io/aegir-site/).
+
+- **Ægir for Mac** for operations, mission and survey planning, parameter management, recording and analysis.
+- **Ægir Field for iPad** for mobile vessel control, route planning and field data.
+- **Ægir View for iPhone** for quick vessel tracking and status observations.
 
 Ægir Field is an iPad ground station for civilian unmanned surface vessels. It requires an M-series iPad and iPadOS 18 or later. The physical reference device is a 12.9-inch iPad Pro with M1.
 
@@ -29,6 +35,8 @@ Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or he
 <a id="norsk-kundestotte"></a>
 
 ## Norsk kundestøtte
+
+Ægir for Mac, Ægir Field for iPad og Ægir View for iPhone utgjør samme maritime økosystem. Bruk Mac til planlegging, drift og analyse, Field til mobil fartøysstyring og View til rask oversikt over delte fartøy. [Les om appene og hvordan de fungerer sammen](https://hbsagen.github.io/aegir-site/).
 
 Ægir Field er en bakkestasjon for ubemannede overflatefartøy. Appen krever en iPad med M-seriebrikke og iPadOS 18 eller nyere. Referanseoppsettet er fysisk testet på 12,9-tommers iPad Pro med M1.
 
