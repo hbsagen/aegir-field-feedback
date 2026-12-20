@@ -1,4 +1,4 @@
-# Ægir Field support
+# Ægir Field and Ægir View support
 
 [Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md)
 
@@ -13,6 +13,12 @@ Open **Settings → Simulation → Start Simulation**. In **Map**, tap **Enable 
 The tested link uses an FTDI USB–UART adapter with USB ID `0403:6001` at 57,600 baud, 8N1, with no flow control. Two physical adapters exchanged telemetry and firmware responses with a Pixhawk over an RFDesign RFD868x radio pair. Check that the adapter's connector, pinout, and UART signal level match your radio. Exact retail adapter part numbers have yet to be confirmed.
 
 Enable the included driver in iPad **Settings → Apps → Ægir Field → Drivers**, then unplug and reconnect the USB adapter. Open **Vessel → USB Adapters** to check the connection. Vessel controls support ArduRover 4.6.3 and 4.7.3 in boat configuration.
+
+## Ægir View on iPhone
+
+View is a companion for private vessel observations from Ægir on Mac and Ægir Field on iPad. Open Vessel Sharing, then pair with the setup QR or paste the setup code from the controlling station. Choose a vessel on the map or in Vessels to see its reported information. Bearing, speed, battery, mode and route depend on the data published by that station.
+
+On versions with remote Hold, enable Allow remote Hold requests on a compatible control station, share its Hold access code with a trusted operator and add it in View under Vessel Sharing → Remote Hold access. Select the vessel, tap Request Hold and confirm. Check the reported mode and outcome. The request is unavailable or may have an unknown outcome when the connection or controller state is lost. Independent local control remains necessary.
 
 ## Feedback and contact
 
