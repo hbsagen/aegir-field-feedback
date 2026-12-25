@@ -2,46 +2,122 @@
 
 [Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md)
 
-The Ægir apps work together on a private network. [Explore the Ægir ecosystem](https://hbsagen.github.io/aegir-site/).
+[Explore the Ægir family](https://hbsagen.github.io/aegir-site/) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
-- **Ægir for Mac** for operations, mission and survey planning, parameter management, recording and analysis.
-- **Ægir Field for iPad** for mobile vessel control, route planning and field data.
-- **Ægir View for iPhone** for quick vessel tracking and status observations.
+This guide covers Ægir for Mac 0.1.0, Field 0.1.3 and View 0.1.2, submitted to Apple on December 25, 2026. If you have an earlier version, some controls may be missing.
 
-Ægir Field is an iPad ground station for civilian unmanned surface vessels. It requires an M-series iPad and iPadOS 18 or later. The physical reference device is a 12.9-inch iPad Pro with M1.
+- **Ægir for Mac** brings route planning, survey lines, vessel controls, telemetry, recordings and analysis together. Press **Command-K** to search for commands across the app.
+- **Ægir Field for iPad** lets you plan and operate on the water. Use **Search** to find a command in English or Norwegian. Field requires iPadOS 18 or later. For direct USB, use a compatible iPad with an M-series chip.
+- **Ægir View for iPhone** shows shared vessels. A Mac, iPad or compatible Ægir Relay must send live data. The iPhone does not connect to a MAVLink radio.
+- **Ægir Relay** lets a Linux station receive data from up to five USB radios. Each radio can have its own operator. [Relay 0.7 setup guide](#set-up-relay)
 
 ## Try it without a vessel
 
-Open **Settings → Simulation → Start Simulation**. In **Map**, tap **Enable Vessel Controls**, then **Route → Read Route**. The orange Simulation label identifies simulated data.
+On Mac, select **Start simulation**. In Field, open **Settings → Simulation → Start simulation**. In **Operations**, select **Enable vessel controls** if prompted, then open **Routes → Read Route**. The orange simulation label identifies synthetic data. End the simulation before connecting to a real vessel.
+
+The activity bar distinguishes a request, an acknowledgement and a confirmed result. If a command or write has an unknown outcome, check the vessel before repeating it. Use **More activity** when several actions overlap.
+
+## Connect your crew
+
+1. For a local network, open **Sources → Host local network** on Mac or Field. Keep the host running and reachable. On Mac, you can also use **Network Map → Add device**.
+2. For different locations, enroll each app in the same authorized Tailscale or Headscale network. Use **Sources → Join Ægir network**. Each installation needs its own invitation. For managed networks, a Mac with administration access can generate invitations under **Network Map → Add device**.
+3. In Field or View, scan the QR code, paste the setup code or import a setup file. Check the details and select **Join network**. Keep invitations private.
+4. On the station connected to the boat, open **Sources** and check the switch for sharing your vessel. Expand **Sharing settings** if needed. Use **Share my onboard route** to share a route after reading or verifying it. Hiding a marker on your map only changes your own display.
+
+If no vessel appears, check that the publisher is running, both devices are on the same private network and the source is visible. A live position needs a fresh navigation fix. On iPhone, select **Vessels** or tap a marker for position, track, heading, reported mode and other available data. **Receiver** identifies the station sending telemetry. The operator is shown separately.
+
+## Set up Relay
+
+Use a 64-bit Raspberry Pi OS or Linux computer with systemd, SSH and permission to access the serial adapters. Connect the station to the same authorized Tailscale or Headscale network as the apps. The station can join before any radio is attached.
+
+1. On an enrolled Mac with network administration configured, open **Network Map → Add device → Add Relay**. Choose ARM64 for a compatible Raspberry Pi or AMD64 for x86-64 Linux.
+2. If the Mac has the Relay package, give the station a name and enter the SSH user, host and port. Choose **Copy setup command** and paste it into Terminal on the Mac within ten minutes. Keep Ægir open. Verify the SSH host fingerprint before signing in.
+3. If the guide asks for a Linux package, get the matching Relay 0.7 archive from your Ægir administrator. Use **Manual setup** and follow the on-screen transfer, installation and network steps. For an already installed station, use **Invite existing station**.
+4. Return to **Network Map** and refresh. Plug in radios with stable USB serial identifiers. A new radio starts in observation mode. The vessel appears after a compatible heartbeat and its position appears when navigation data is current.
+
+The automated setup uses a user-level service. For manually installed stations, check that the service can continue after logout. See the access instructions below before enabling control.
+
+## Chat and control access
+
+Open **Team** in the Mac sidebar or the Field and View toolbar. In **Users**, name your device and manage chat access. The operator role here allows a station to reserve a simulation you choose to share. Live Relay access is managed separately. In **Chat**, choose **Everyone** or select a station under **Recipients**. A receipt confirms delivery to a device. It does not show that someone has read the message. **Clear local history** removes the conversation from your device.
+
+For a new automatic Relay, the Mac that set it up manages access. Open **Network Map**, select the vessel’s **Control access**, check the system ID and choose the Mac or Field stations allowed to operate it. Clear the selections for observation only. Each radio has its own access list.
+
+On an authorized Mac or iPad, open **Operations → Vessels**, choose the Relay vessel and select **Take control**. Check the active vessel and reported operator. When handing over, verify the vessel’s condition and select **Release reservation**. Releasing control does not stop the boat or change its mode.
+
+### Request Hold from View
+
+On a compatible controlling station, open **Team → Users → Remote Hold access** and enable **Allow remote Hold requests**. Share the code privately. In View, paste it under **Team → Users → Remote Hold access** and select **Add Hold access**. Select the vessel, choose **Request Hold** and confirm the target. Check the reported mode. A request may remain unresolved if contact is lost. Keep independent control available.
 
 ## Tested USB setup
 
-The tested link uses an FTDI USB–UART adapter with USB ID `0403:6001` at 57,600 baud, 8N1, with no flow control. Two physical adapters exchanged telemetry and firmware responses with a Pixhawk over an RFDesign RFD868x radio pair. Check that the adapter's connector, pinout, and UART signal level match your radio. Exact retail adapter part numbers have yet to be confirmed.
+The reference setup uses a 12.9-inch iPad Pro with M1 and an FTDI USB–UART adapter with USB ID `0403:6001` at 57,600 baud, 8N1, without flow control. Two physical adapters exchanged telemetry and firmware responses with a Pixhawk over an RFDesign RFD868x radio pair. Match the connector, pinout and signal level to your radio. The USB ID alone cannot establish electrical compatibility.
 
-Enable the included driver in iPad **Settings → Apps → Ægir Field → Drivers**, then unplug and reconnect the USB adapter. Open **Vessel → USB Adapters** to check the connection. Vessel controls support ArduRover 4.6.3 and 4.7.3 in boat configuration.
-
-## Ægir View on iPhone
-
-View is a companion for private vessel observations from Ægir on Mac and Ægir Field on iPad. Open Vessel Sharing, then pair with the setup QR or paste the setup code from the controlling station. Choose a vessel on the map or in Vessels to see its reported information. Bearing, speed, battery, mode and route depend on the data published by that station.
-
-On versions with remote Hold, enable Allow remote Hold requests on a compatible control station, share its Hold access code with a trusted operator and add it in View under Vessel Sharing → Remote Hold access. Select the vessel, tap Request Hold and confirm. Check the reported mode and outcome. The request is unavailable or may have an unknown outcome when the connection or controller state is lost. Independent local control remains necessary.
+Enable the Ægir Field driver in **Settings → General → Drivers** on iPad if prompted. Unplug and reconnect the adapter, then open **Vessel** and select the adapter if needed. For a network connection, enter the TCP endpoint in **Vessel**. Vessel controls support tested ArduRover 4.6.3 and 4.7.3 boat configurations.
 
 ## Feedback and contact
 
 From **Settings → Feedback**, use [Report a Bug](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=bug_report.yml) or [Request a Feature](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=feature_request.yml). GitHub issues are public and require an account.
 
-Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or help without a GitHub account. Include the app version, iPad model, iPadOS version, and relevant adapter or firmware information. Remove coordinates and personal information from public reports and screenshots.
+Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or help without a GitHub account. Include the app version, device model, operating system and relevant adapter or firmware information. Remove coordinates and personal information from public reports and screenshots.
 
 <a id="norsk-kundestotte"></a>
 
 ## Norsk kundestøtte
 
-Ægir for Mac, Ægir Field for iPad og Ægir View for iPhone utgjør samme maritime økosystem. Bruk Mac til planlegging, drift og analyse, Field til mobil fartøysstyring og View til rask oversikt over delte fartøy. [Les om appene og hvordan de fungerer sammen](https://hbsagen.github.io/aegir-site/).
+[Se hvordan appene fungerer sammen](https://hbsagen.github.io/aegir-site/) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
-Ægir Field er en bakkestasjon for ubemannede overflatefartøy. Appen krever en iPad med M-seriebrikke og iPadOS 18 eller nyere. Referanseoppsettet er fysisk testet på 12,9-tommers iPad Pro med M1.
+Veiledningen gjelder Ægir for Mac 0.1.0, Field 0.1.3 og View 0.1.2, som ble sendt inn til Apple 25. desember 2026. I eldre versjoner kan enkelte valg mangle.
 
-Prøv appen uten maskinvare under **Innstillinger → Simulering → Start simulering**. Trykk **Klargjør styring** på kartet og velg **Rute → Les rute**. Den oransje statusen viser at dataene er simulert.
+- **Ægir for Mac** samler ruteplanlegging, kartlegging, styring, telemetri, opptak og analyse. Trykk **⌘K** for å søke etter kommandoer i hele appen.
+- **Ægir Field for iPad** lar deg planlegge og styre ute på vannet. Bruk fanen **Søk** for å finne kommandoer på norsk eller engelsk. Field krever iPadOS 18 eller nyere. Direkte USB krever en kompatibel iPad med M-seriebrikke.
+- **Ægir View for iPhone** viser delte fartøy. En Mac, iPad eller kompatibel Ægir Relay må sende data fra fartøyet. iPhonen har ingen direkte tilkobling til MAVLink-radioen.
+- **Ægir Relay** er en Linux-stasjon for opptil fem USB-radioer. Hver radio kan ha egen operatør. [Oppsett av Relay 0.7](#sett-opp-relay)
 
-Testoppsettet bruker en FTDI USB–UART-adapter med USB-ID `0403:6001` på 57 600 baud, 8N1, uten flytkontroll. To fysiske adaptere utvekslet telemetri og firmwareforespørsler med en Pixhawk via et RFDesign RFD868x-radiopar. Kontakt, pinnefordeling og signalnivå må passe radioen. Aktiver driveren under **Innstillinger → Apper → Ægir Field → Drivere** på iPaden og koble adapteren fra og til igjen. Status vises under **Fartøy → USB-adaptere**. Styring er verifisert med ArduRover 4.6.3 og 4.7.3 i båtkonfigurasjon.
+### Prøv uten fartøy
+
+Velg **Start simulering** på Mac. I Field velger du **Innstillinger → Simulering → Start simulering**. Åpne **Operasjoner**, trykk **Klargjør styring** hvis du blir bedt om det, og velg **Ruter → Les rute**. Den oransje statusen viser at dataene er simulert. Avslutt simuleringen før du kobler til et ekte fartøy.
+
+Statuslinjen skiller mellom en forespørsel, bekreftet mottak og bekreftet resultat. Hvis utfallet er ukjent, sjekk fartøyet før du prøver igjen. Velg **Flere hendelser** når flere handlinger pågår samtidig.
+
+### Koble sammen mannskapet
+
+1. På samme lokalnett åpner du **Kilder → Opprett lokalt nettverk** på Mac eller iPad. La vertsappen være åpen og tilgjengelig. På Mac kan du også åpne **Nettverkskart → Legg til enhet**.
+2. På ulike steder kan appene kobles til samme private Tailscale- eller Headscale-nettverk. Velg **Kilder → Koble til Ægir-nettverk**. Hver installasjon trenger sin egen invitasjon. En Mac med administratortilgang kan lage invitasjoner under **Nettverkskart → Legg til enhet**.
+3. I Field eller View kan du skanne QR-koden, lime inn oppsettskoden eller importere en oppsettsfil. Sjekk opplysningene og velg **Koble til nettverket**. Hold invitasjonen privat.
+4. På stasjonen som er koblet til båten, åpner du **Kilder** og sjekker at deling av fartøyet er aktivert. Åpne **Delingsinnstillinger** ved behov. Velg **Del ruten om bord** etter at den er lest eller bekreftet. Når du skjuler en markør, endrer du bare visningen på din egen enhet.
+
+Hvis båten mangler, sjekk at stasjonen som deler data, er aktiv, at begge enheter er på samme private nettverk, og at kilden er synlig. En oppdatert posisjon krever ferske navigasjonsdata. På iPhone velger du et fartøy fra lista eller trykker på markøren for å se posisjon, spor, kurs og rapportert modus. Mottakeren er stasjonen som sender telemetrien. Operatøren vises separat.
+
+### Sett opp Relay
+
+Bruk en 64-bits maskin med Raspberry Pi OS eller Linux, systemd, SSH og tilgang til serieadapterne. Koble stasjonen til det samme godkjente Tailscale- eller Headscale-nettverket som appene. Du kan koble til stasjonen før du setter inn radioene.
+
+1. Åpne **Nettverkskart → Legg til enhet → Legg til Relay** på en tilkoblet Mac med nettverksadministrasjon satt opp. Velg ARM64 for en kompatibel Raspberry Pi eller AMD64 for x86-64 Linux.
+2. Hvis Mac-en har Relay-pakken, gir du stasjonen et navn og oppgir SSH-bruker, vertsnavn og port. Kopier oppsettskommandoen og lim den inn i Terminal på Mac-en innen ti minutter. La Ægir stå åpen. Kontroller SSH-vertens fingeravtrykk før du logger inn.
+3. Hvis veiledningen ber om en Linux-pakke, får du riktig Relay 0.7-arkiv fra Ægir-administratoren. Velg manuelt oppsett og følg stegene for overføring, installasjon og nettverk. For en stasjon som allerede er installert, velger du å invitere en eksisterende stasjon.
+4. Gå tilbake til **Nettverkskart** og oppdater. Koble til radioer med stabile USB-serieidentifikatorer. Nye radioer starter med observasjonstilgang. Fartøyet vises når Relay mottar et kompatibelt hjerteslag. Posisjonen vises når navigasjonsdataene er ferske.
+
+Automatisk oppsett bruker en tjeneste som kjører under Linux-brukeren. Ved manuell installasjon må du kontrollere at tjenesten fortsetter etter utlogging. Se tilgangsvalgene nedenfor før du aktiverer styring.
+
+### Meldinger og kontrolltilgang
+
+Åpne **Team** i sidefeltet på Mac eller i verktøylinjen i Field og View. Under **Brukere** kan du navngi enheten og styre chattilgangen. Operatørrollen her gir en stasjon mulighet til å reservere en simulering du velger å dele. Tilgang til styring via Relay administreres separat. I **Chat** velger du **Alle** eller én stasjon fra mottakerlista. En kvittering viser at meldingen har nådd enheten. Velg **Tøm lokal historikk** for å fjerne samtalen fra enheten din.
+
+For en ny automatisk Relay administrerer Mac-en som satte opp stasjonen, tilgangen. Åpne **Nettverkskart**, velg **Styretillgang** ved fartøyet og kontroller system-ID-en. Velg hvilke Mac- og Field-stasjoner som får styre. Fjern alle valgene for å tillate kun observasjon. Hver radio har sin egen tilgangsliste.
+
+På en godkjent Mac eller iPad åpner du **Operasjoner → Fartøy**, velger Relay-fartøyet og trykker **Ta kontroll**. Sjekk aktivt fartøy og rapportert operatør. Før overlevering kontrollerer du fartøyets tilstand og velger **Frigi reservasjon**. Fartøyet beholder den rapporterte modusen når du frigir reservasjonen.
+
+### Be om Hold fra View
+
+På en kompatibel kontrollstasjon åpner du **Team → Brukere → Fjernstyrt Hold-tilgang** og velger **Tillat fjernforespørsler om Hold**. Del tilgangskoden privat. I View legger du inn koden under **Team → Brukere → Fjernstyrt Hold-tilgang** og velger **Legg til Hold-tilgang**. Velg fartøyet, trykk **Be om Hold** og kontroller målet før du bekrefter. Sjekk rapportert modus. Utfallet kan være uavklart ved forbindelsesbrudd. Ha uavhengig styring tilgjengelig.
+
+### Testet USB-oppsett
+
+Referanseoppsettet bruker en 12,9-tommers iPad Pro med M1 og en FTDI USB–UART-adapter med USB-ID `0403:6001` på 57 600 baud, 8N1, uten flytkontroll. To fysiske adaptere utvekslet telemetri og firmwareforespørsler med en Pixhawk via et RFDesign RFD868x-radiopar. Kontakt, pinnefordeling og signalnivå må passe radioen. USB-ID-en alene avgjør ikke om utstyret passer elektrisk.
+
+Aktiver Ægir Field-driveren under **Innstillinger → Generelt → Drivere** på iPaden hvis du blir bedt om det. Koble adapteren fra og til igjen, åpne **Fartøy** og velg adapteren ved behov. For nettverkstilkobling legger du inn TCP-adressen under **Fartøy**. Styring er verifisert med ArduRover 4.6.3 og 4.7.3 i båtkonfigurasjon.
+
+### Tilbakemelding og kontakt
 
 Bruk **Innstillinger → Tilbakemelding** for [feilrapport](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=bug_report.yml) eller [funksjonsønske](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=feature_request.yml). Bruk [post@ravenforge.no](mailto:post@ravenforge.no) for private henvendelser eller hvis du ikke har GitHub-konto. Fjern koordinater og personopplysninger fra offentlige saker og skjermbilder. [Personvernerklæring](PRIVACY.md#norsk-personvernerklaering)
