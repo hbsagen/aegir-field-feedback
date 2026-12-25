@@ -46,6 +46,8 @@ The optional internet traffic layers on Mac connect to the selected service only
 
 You choose what to submit. The bug report link pre-fills only the app version and build number. The app attaches no logs, coordinates, or device identifiers when opening a GitHub form or email draft. Submitted GitHub issues are public and GitHub handles them under its own [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
+For security reports, use [private vulnerability reporting](SECURITY.md). GitHub processes the report under its own privacy policy. The repository maintainers and people invited to the private advisory can review it.
+
 Ravenforge Dynamics Sagen handles email support. Use [post@ravenforge.no](mailto:post@ravenforge.no) for private support and for access, correction, or deletion requests. You can also lodge a complaint with the Norwegian Data Protection Authority.
 
 <a id="norsk-personvernerklaering"></a>
@@ -93,5 +95,7 @@ Valgfrie trafikklag på Mac kontakter tjenesten først når du aktiverer den. Ky
 ### Tilbakemelding og kundestøtte
 
 Du velger selv hva du sender som tilbakemelding. Lenken til feilrapporten fyller bare inn appversjon og byggnummer. Appen legger ikke ved logger, koordinater eller enhetsidentifikatorer når den åpner et skjema eller en e-post. GitHub-saker er offentlige. [GitHubs personvernerklæring](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+
+Bruk [privat sikkerhetsvarsling](SECURITY.md#rapporter-et-sikkerhetsproblem) ved sikkerhetsproblemer. GitHub behandler meldingen etter sine personvernregler. De som administrerer prosjektet og personer som inviteres til den private sikkerhetssaken, kan lese den.
 
 Ravenforge Dynamics Sagen håndterer kundestøtte via e-post. Skriv til [post@ravenforge.no](mailto:post@ravenforge.no) for private henvendelser, innsyn, retting eller sletting. Du kan også klage til Datatilsynet.

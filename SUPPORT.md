@@ -1,6 +1,6 @@
 # Ægir ecosystem support
 
-[Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md)
+[Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md) · [Report a security issue privately](SECURITY.md)
 
 [Explore the Ægir family](https://hbsagen.github.io/aegir-site/) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
@@ -119,5 +119,7 @@ Referanseoppsettet bruker en 12,9-tommers iPad Pro med M1 og en FTDI USB–UART-
 Aktiver Ægir Field-driveren under **Innstillinger → Generelt → Drivere** på iPaden hvis du blir bedt om det. Koble adapteren fra og til igjen, åpne **Fartøy** og velg adapteren ved behov. For nettverkstilkobling legger du inn TCP-adressen under **Fartøy**. Styring er verifisert med ArduRover 4.6.3 og 4.7.3 i båtkonfigurasjon.
 
 ### Tilbakemelding og kontakt
+
+[Meld fra om et sikkerhetsproblem privat](SECURITY.md#rapporter-et-sikkerhetsproblem) før du deler detaljer.
 
 Bruk **Innstillinger → Tilbakemelding** for [feilrapport](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=bug_report.yml) eller [funksjonsønske](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=feature_request.yml). Bruk [post@ravenforge.no](mailto:post@ravenforge.no) for private henvendelser eller hvis du ikke har GitHub-konto. Fjern koordinater og personopplysninger fra offentlige saker og skjermbilder. [Personvernerklæring](PRIVACY.md#norsk-personvernerklaering)

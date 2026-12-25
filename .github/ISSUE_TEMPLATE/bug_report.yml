@@ -1,10 +1,12 @@
 name: Report a bug
-description: Report something that isn't working as expected in Ægir Field for iPad.
+description: Report an ordinary issue with Ægir for Mac, Field, View or Relay.
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
+        **Security or vessel-control concern? [Report it privately](https://github.com/hbsagen/aegir-field-feedback/blob/main/SECURITY.md) instead of posting here.**
+
         This report is public. Remove vessel coordinates, serial numbers, raw telemetry, and personal information. Use [private support](https://github.com/hbsagen/aegir-field-feedback/blob/main/SUPPORT.md#feedback-and-contact) if needed.
   - type: textarea
     id: behavior
@@ -23,10 +25,10 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: Ægir Field version
-      placeholder: 0.1.0 (28)
+      label: Product, version and build
+      placeholder: Ægir Field 0.1.3 (97)
   - type: input
     id: setup
     attributes:
-      label: iPad and setup
-      description: iPad model, iPadOS version, and relevant adapter or autopilot firmware.
+      label: Device and setup
+      description: Device model, OS version and relevant adapter or autopilot firmware.

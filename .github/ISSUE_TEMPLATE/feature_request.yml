@@ -1,11 +1,11 @@
 name: Request a feature
-description: Suggest an improvement to Ægir Field for iPad.
+description: Suggest an improvement to Ægir for Mac, Field, View or Relay.
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        This request is public. Use [private support](https://github.com/hbsagen/aegir-field-feedback/blob/main/SUPPORT.md#feedback-and-contact) for details you do not want to share publicly.
+        [Report security concerns privately](https://github.com/hbsagen/aegir-field-feedback/blob/main/SECURITY.md). This request is public. Use [private support](https://github.com/hbsagen/aegir-field-feedback/blob/main/SUPPORT.md#feedback-and-contact) for details you do not want to share publicly.
   - type: textarea
     id: task
     attributes:

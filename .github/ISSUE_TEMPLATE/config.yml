@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/hbsagen/aegir-field-feedback/blob/main/SECURITY.md
+    about: Use GitHub private vulnerability reporting or request a private follow-up by email. Issues are public.
   - name: Private support
     url: https://github.com/hbsagen/aegir-field-feedback/blob/main/SUPPORT.md#feedback-and-contact
     about: Contact support by email for private reports or help without a GitHub account.
