@@ -5,6 +5,7 @@ Use this tracker to report a problem or suggest an improvement.
 
 [Explore the complete Ægir ecosystem and interactive product walkthrough](https://hbsagen.github.io/aegir-site/).
 
+- [Download Ægir Relay 0.7.0 for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.7.0) · [Setup](SUPPORT.md#set-up-relay) · [Norsk veiledning](SUPPORT.md#sett-opp-relay)
 - [Report a security issue privately](SECURITY.md)
 - [Report a bug](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=bug_report.yml)
 - [Request a feature](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=feature_request.yml)

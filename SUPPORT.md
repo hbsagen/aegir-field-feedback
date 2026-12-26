@@ -32,8 +32,10 @@ Use a 64-bit Raspberry Pi OS or Linux computer with systemd, SSH and permission 
 
 1. On an enrolled Mac with network administration configured, open **Network Map → Add device → Add Relay**. Choose ARM64 for a compatible Raspberry Pi or AMD64 for x86-64 Linux.
 2. If the Mac has the Relay package, give the station a name and enter the SSH user, host and port. Choose **Copy setup command** and paste it into Terminal on the Mac within ten minutes. Keep Ægir open. Verify the SSH host fingerprint before signing in.
-3. If the guide asks for a Linux package, get the matching Relay 0.7 archive from your Ægir administrator. Use **Manual setup** and follow the on-screen transfer, installation and network steps. For an already installed station, use **Invite existing station**.
+3. If the Mac asks for a package, download [ARM64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/aegir-relay-0.7.0-linux-arm64.tar.gz) or [AMD64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/aegir-relay-0.7.0-linux-amd64.tar.gz) and [SHA256SUMS](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/SHA256SUMS). Keep the archive compressed. Choose **Copy via SSH**, enter the station details and use **Choose file…** if the archive is outside Downloads. Run the displayed transfer command in Terminal on the Mac. Choose **Next** for installation on Linux and **Invite existing station** on the Mac after setup.
 4. Return to **Network Map** and refresh. Plug in radios with stable USB serial identifiers. A new radio starts in observation mode. The vessel appears after a compatible heartbeat and its position appears when navigation data is current.
+
+For Mac build 119, use step 3. If Safari unpacks the archive, use the original compressed file or download it again with **Download Linked File As…**. Verify the package in Terminal on the Mac before transfer. With both files in Downloads, run `cd ~/Downloads && shasum -a 256 -c SHA256SUMS --ignore-missing` and check that the selected archive reports OK.
 
 The automated setup uses a user-level service. For manually installed stations, check that the service can continue after logout. See the access instructions below before enabling control.
 
@@ -95,8 +97,10 @@ Bruk en 64-bits maskin med Raspberry Pi OS eller Linux, systemd, SSH og tilgang 
 
 1. Åpne **Nettverkskart → Legg til enhet → Legg til Relay** på en tilkoblet Mac med nettverksadministrasjon satt opp. Velg ARM64 for en kompatibel Raspberry Pi eller AMD64 for x86-64 Linux.
 2. Hvis Mac-en har Relay-pakken, gir du stasjonen et navn og oppgir SSH-bruker, vertsnavn og port. Kopier oppsettskommandoen og lim den inn i Terminal på Mac-en innen ti minutter. La Ægir stå åpen. Kontroller SSH-vertens fingeravtrykk før du logger inn.
-3. Hvis veiledningen ber om en Linux-pakke, får du riktig Relay 0.7-arkiv fra Ægir-administratoren. Velg manuelt oppsett og følg stegene for overføring, installasjon og nettverk. For en stasjon som allerede er installert, velger du å invitere en eksisterende stasjon.
+3. Hvis Mac-en ber om en pakke, laster du ned [ARM64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/aegir-relay-0.7.0-linux-arm64.tar.gz) eller [AMD64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/aegir-relay-0.7.0-linux-amd64.tar.gz) og [SHA256SUMS](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/SHA256SUMS). La arkivet være pakket. Velg **Kopier via SSH**, fyll inn stasjonsopplysningene og bruk **Velg fil…** hvis arkivet ligger utenfor Nedlastinger. Kjør kommandoen i Terminal på Mac-en. Velg **Neste** for installasjon på Linux, og inviter den eksisterende stasjonen fra Mac-en etter oppsettet.
 4. Gå tilbake til **Nettverkskart** og oppdater. Koble til radioer med stabile USB-serieidentifikatorer. Nye radioer starter med observasjonstilgang. Fartøyet vises når Relay mottar et kompatibelt hjerteslag. Posisjonen vises når navigasjonsdataene er ferske.
+
+På Mac-bygg 119 bruker du trinn 3. Hvis Safari pakker ut arkivet, velger du den opprinnelige filen eller laster den ned på nytt med **Last ned koblet fil som …**. Kontroller pakken i Terminal på Mac-en før overføring. Når begge filene ligger i Nedlastinger, kjører du `cd ~/Downloads && shasum -a 256 -c SHA256SUMS --ignore-missing` og ser etter OK ved filnavnet.
 
 Automatisk oppsett bruker en tjeneste som kjører under Linux-brukeren. Ved manuell installasjon må du kontrollere at tjenesten fortsetter etter utlogging. Se tilgangsvalgene nedenfor før du aktiverer styring.
 
