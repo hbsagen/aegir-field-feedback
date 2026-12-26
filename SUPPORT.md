@@ -19,14 +19,40 @@ The activity bar distinguishes a request, an acknowledgement and a confirmed res
 
 ## Connect your crew
 
-For Tailscale administrators, see [the JSON policy, tags and required ports](TAILSCALE.md#english).
-
 1. For a local network, open **Sources → Host local network** on Mac or Field. Keep the host running and reachable. On Mac, you can also use **Network Map → Add device**.
 2. For different locations, enroll each app in the same authorized Tailscale or Headscale network. Use **Sources → Join Ægir network**. Each installation needs its own invitation. For managed networks, a Mac with administration access can generate invitations under **Network Map → Add device**.
 3. In Field or View, scan the QR code, paste the setup code or import a setup file. Check the details and select **Join network**. Keep invitations private.
 4. On the station connected to the boat, open **Sources** and turn on vessel sharing if you want others to see the vessel. In Mac build 119 and Field build 98, both vessel and route sharing start off for new networks. Expand **Sharing settings** if needed. Use **Share my onboard route** to share a route after reading or verifying it. Hiding a marker on your map only changes your own display.
 
 If no vessel appears, check that the publisher is running, both devices are on the same private network and the source is visible. A live position needs a fresh navigation fix. On iPhone, select **Vessels** or tap a marker for position, track, heading, reported mode and other available data. **Receiver** identifies the station sending telemetry. The operator is shown separately.
+
+### Tailscale access controls
+
+Open [Access controls → JSON editor](https://console.tailscale.com/admin/acls/file) for your selected Tailscale network. This HuJSON policy governs the entire tailnet. An Ægir invitation enrolls one app. Keep invitations and credentials private.
+
+- `tagOwners` defines who may assign a tag. `grants` defines network access. A rule with `"src": ["*"], "dst": ["*"], "ip": ["*"]` permits broad access. Grants are cumulative.
+- Allow **TCP 39736** between participating Ægir nodes for direct sharing and messaging. Relay control additionally uses **TCP 39737** from approved operator stations to the relevant Relay. Ægir checks operator permissions and reservations separately.
+- Keep a private backup of the current policy. Check tags in **Machines**. The example below assumes a dedicated network where every Ægir node has `tag:aegir`. It covers direct sharing only. Preserve required access for other services on an existing network. Inspect **Preview changes** and **Preview rules** before saving. Check **Network Map** and the source sharing switches afterwards.
+- For invitations from Mac, create an [OAuth client](https://tailscale.com/docs/features/oauth-clients) under **Settings → Trust credentials**. Use the same permitted tag for **Auth Keys** and **Devices → Core**. Invitations need Auth Keys write access. Device inventory needs Devices → Core read access. Approval and removal require write access. Enter the client ID, secret and tag in **Network Map → Add device → Manage devices** on Mac. Keep credentials out of the policy.
+
+Example for direct sharing on a dedicated Ægir network.
+
+```json
+{
+  "tagOwners": {
+    "tag:aegir": ["autogroup:admin"]
+  },
+  "grants": [
+    {
+      "src": ["tag:aegir"],
+      "dst": ["tag:aegir"],
+      "ip": ["tcp:39736"]
+    }
+  ]
+}
+```
+
+[Tailscale policy file](https://tailscale.com/docs/reference/syntax/policy-file) · [Grant syntax](https://tailscale.com/docs/reference/syntax/grants)
 
 ## Set up Relay
 
@@ -86,7 +112,7 @@ Statuslinjen skiller mellom en forespørsel, bekreftet mottak og bekreftet resul
 
 ### Koble sammen mannskapet
 
-For administratorer finnes en egen [veiledning for JSON-filen, tagger og porter i Tailscale](TAILSCALE.md#norsk).
+[Tailscale-oppsett for administratorer (engelsk)](#tailscale-access-controls)
 
 1. På samme lokalnett åpner du **Kilder → Opprett lokalt nettverk** på Mac eller iPad. La vertsappen være åpen og tilgjengelig. På Mac kan du også åpne **Nettverkskart → Legg til enhet**.
 2. På ulike steder kan appene kobles til samme private Tailscale- eller Headscale-nettverk. Velg **Kilder → Koble til Ægir-nettverk**. Hver installasjon trenger sin egen invitasjon. En Mac med administratortilgang kan lage invitasjoner under **Nettverkskart → Legg til enhet**.
