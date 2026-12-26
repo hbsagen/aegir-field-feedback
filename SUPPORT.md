@@ -19,6 +19,8 @@ The activity bar distinguishes a request, an acknowledgement and a confirmed res
 
 ## Connect your crew
 
+For Tailscale administrators, see [the JSON policy, tags and required ports](TAILSCALE.md#english).
+
 1. For a local network, open **Sources → Host local network** on Mac or Field. Keep the host running and reachable. On Mac, you can also use **Network Map → Add device**.
 2. For different locations, enroll each app in the same authorized Tailscale or Headscale network. Use **Sources → Join Ægir network**. Each installation needs its own invitation. For managed networks, a Mac with administration access can generate invitations under **Network Map → Add device**.
 3. In Field or View, scan the QR code, paste the setup code or import a setup file. Check the details and select **Join network**. Keep invitations private.
@@ -83,6 +85,8 @@ Velg **Start simulering** på Mac. I Field velger du **Innstillinger → Simuler
 Statuslinjen skiller mellom en forespørsel, bekreftet mottak og bekreftet resultat. Hvis utfallet er ukjent, sjekk fartøyet før du prøver igjen. Velg **Flere hendelser** når flere handlinger pågår samtidig.
 
 ### Koble sammen mannskapet
+
+For administratorer finnes en egen [veiledning for JSON-filen, tagger og porter i Tailscale](TAILSCALE.md#norsk).
 
 1. På samme lokalnett åpner du **Kilder → Opprett lokalt nettverk** på Mac eller iPad. La vertsappen være åpen og tilgjengelig. På Mac kan du også åpne **Nettverkskart → Legg til enhet**.
 2. På ulike steder kan appene kobles til samme private Tailscale- eller Headscale-nettverk. Velg **Kilder → Koble til Ægir-nettverk**. Hver installasjon trenger sin egen invitasjon. En Mac med administratortilgang kan lage invitasjoner under **Nettverkskart → Legg til enhet**.
