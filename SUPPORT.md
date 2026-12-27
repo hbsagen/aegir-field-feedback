@@ -58,6 +58,8 @@ Example for direct sharing on a dedicated Ægir network.
 
 ## Set up Relay
 
+[Relay 0.9.2](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.2) is the current standalone Linux release. Follow the [Linux guide](https://github.com/hbsagen/aegir/blob/2f74bf2/services/relay/README.md) for this package. It publishes confirmed route completion when the controller supplies a matching mission ID. If the Mac asks for a specific archive, use the version and checksum shown in Ægir. The links below are for older Mac builds that request 0.7.0.
+
 Use a 64-bit Raspberry Pi OS or Linux computer with systemd, SSH and permission to access the serial adapters. Connect the station to the same authorized Tailscale or Headscale network as the apps. The station can join before any radio is attached.
 
 1. On an enrolled Mac with network administration configured, open **Network Map → Add device → Add Relay**. Choose ARM64 for a compatible Raspberry Pi or AMD64 for x86-64 Linux.
@@ -134,6 +136,8 @@ Statuslinjen skiller mellom en forespørsel, bekreftet mottak og bekreftet resul
 Hvis fartøyet mangler, sjekk at stasjonen som deler data, er aktiv, at begge enheter er på samme private nettverk, og at kilden er synlig. En oppdatert posisjon krever ferske navigasjonsdata. På iPhone velger du et fartøy fra lista eller trykker på markøren for å se posisjon, spor, kurs og rapportert modus. Mottakeren er stasjonen som sender telemetrien. Operatøren vises separat.
 
 ### Sett opp Relay
+
+[Relay 0.9.2](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.2) er den nyeste frittstående Linux-utgaven. Bruk [Linux-veiledningen](https://github.com/hbsagen/aegir/blob/2f74bf2/services/relay/README.md) for denne pakken. Den deler bekreftet rutefullføring når kontrolleren oppgir riktig rute-ID. Hvis Mac-en ber om en bestemt pakke, bruker du versjonen og kontrollsummen som vises i Ægir. Lenkene nedenfor gjelder eldre Mac-bygg som ber om 0.7.0.
 
 Bruk en 64-bits maskin med Raspberry Pi OS eller Linux, systemd, SSH og tilgang til serieadapterne. Koble stasjonen til det samme godkjente Tailscale- eller Headscale-nettverket som appene. Du kan koble til stasjonen før du setter inn radioene.
 
