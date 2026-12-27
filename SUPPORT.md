@@ -17,7 +17,9 @@ On Mac, select **Start simulation**. In Field, open **Settings → Simulation �
 
 The activity bar distinguishes a request, an acknowledgement and a confirmed result. If a command or write has an unknown outcome, check the vessel before repeating it. Use **More activity** when several actions overlap.
 
-## Connect your crew
+<a name="connect-your-crew"></a>
+
+## Connect your team
 
 1. For a local network, open **Sources → Host local network** on Mac or Field. Keep the host running and reachable. On Mac, you can also use **Network Map → Add device**.
 2. For different locations, enroll each app in the same authorized Tailscale or Headscale network. Use **Sources → Join Ægir network**. Each installation needs its own invitation. For managed networks, a Mac with administration access can generate invitations under **Network Map → Add device**.
@@ -118,7 +120,9 @@ Velg **Start simulering** på Mac. I Field velger du **Innstillinger → Simuler
 
 Statuslinjen skiller mellom en forespørsel, bekreftet mottak og bekreftet resultat. Hvis utfallet er ukjent, sjekk fartøyet før du prøver igjen. Velg **Flere hendelser** når flere handlinger pågår samtidig.
 
-### Koble sammen mannskapet
+<a name="koble-sammen-mannskapet"></a>
+
+### Koble sammen teamet
 
 [Tailscale-oppsett for administratorer (engelsk)](#tailscale-access-controls)
 
