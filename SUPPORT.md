@@ -22,7 +22,7 @@ The activity bar distinguishes a request, an acknowledgement and a confirmed res
 1. For a local network, open **Sources → Host local network** on Mac or Field. Keep the host running and reachable. On Mac, you can also use **Network Map → Add device**.
 2. For different locations, enroll each app in the same authorized Tailscale or Headscale network. Use **Sources → Join Ægir network**. Each installation needs its own invitation. For managed networks, a Mac with administration access can generate invitations under **Network Map → Add device**.
 3. In Field or View, scan the QR code, paste the setup code or import a setup file. Check the details and select **Join network**. Keep invitations private.
-4. On the station connected to the boat, open **Sources** and turn on vessel sharing if you want others to see the vessel. In Mac build 119 and Field build 98, both vessel and route sharing start off for new networks. Expand **Sharing settings** if needed. Use **Share my onboard route** to share a route after reading or verifying it. Hiding a marker on your map only changes your own display.
+4. On the station connected to the USV, open **Sources** and turn on vessel sharing to let others see it. In Mac build 119 and Field build 98, both vessel and route sharing start off for new networks. Expand **Sharing settings** if needed. Use **Share my onboard route** to share a route after reading or verifying it. Hiding a marker on your map only changes your own display.
 
 If no vessel appears, check that the publisher is running, both devices are on the same private network and the source is visible. A live position needs a fresh navigation fix. On iPhone, select **Vessels** or tap a marker for position, track, heading, reported mode and other available data. **Receiver** identifies the station sending telemetry. The operator is shown separately.
 
@@ -73,7 +73,7 @@ Open **Team** in the Mac sidebar or the Field and View toolbar. In **Users**, na
 
 For a new automatic Relay, the Mac that set it up manages access. Open **Network Map**, select the vessel’s **Control access**, check the system ID and choose the Mac or Field stations allowed to operate it. Clear the selections for observation only. Each radio has its own access list.
 
-On an authorized Mac or iPad, open **Operations → Vessels**, choose the Relay vessel and select **Take control**. Check the active vessel and reported operator. When handing over, verify the vessel’s condition and select **Release reservation**. Releasing control does not stop the boat or change its mode.
+On an authorized Mac or iPad, open **Operations → Vessels**, choose the Relay vessel and select **Take control**. Check the active vessel and reported operator. When handing over, verify the vessel’s condition and select **Release reservation**. Releasing control does not stop the USV or change its mode.
 
 ### Request Hold from View
 
@@ -83,7 +83,7 @@ On a compatible controlling station, open **Team → Users → Remote Hold acces
 
 The reference setup uses a 12.9-inch iPad Pro with M1 and an FTDI USB–UART adapter with USB ID `0403:6001` at 57,600 baud, 8N1, without flow control. Two physical adapters exchanged telemetry and firmware responses with a Pixhawk over an RFDesign RFD868x radio pair. Match the connector, pinout and signal level to your radio. The USB ID alone cannot establish electrical compatibility.
 
-Enable the Ægir Field driver in **Settings → General → Drivers** on iPad if prompted. Unplug and reconnect the adapter, then open **Vessel** and select the adapter if needed. For a network connection, enter the TCP endpoint in **Vessel**. Vessel controls support tested ArduRover 4.6.3 and 4.7.3 boat configurations.
+Enable the Ægir Field driver in **Settings → General → Drivers** on iPad if prompted. Unplug and reconnect the adapter, then open **Vessel** and select the adapter if needed. For a network connection, enter the TCP endpoint in **Vessel**. Vessel controls have been tested with USVs running ArduRover 4.6.3 and 4.7.3.
 
 ## Feedback and contact
 
@@ -117,9 +117,9 @@ Statuslinjen skiller mellom en forespørsel, bekreftet mottak og bekreftet resul
 1. På samme lokalnett åpner du **Kilder → Opprett lokalt nettverk** på Mac eller iPad. La vertsappen være åpen og tilgjengelig. På Mac kan du også åpne **Nettverkskart → Legg til enhet**.
 2. På ulike steder kan appene kobles til samme private Tailscale- eller Headscale-nettverk. Velg **Kilder → Koble til Ægir-nettverk**. Hver installasjon trenger sin egen invitasjon. En Mac med administratortilgang kan lage invitasjoner under **Nettverkskart → Legg til enhet**.
 3. I Field eller View kan du skanne QR-koden, lime inn oppsettskoden eller importere en oppsettsfil. Sjekk opplysningene og velg **Koble til nettverket**. Hold invitasjonen privat.
-4. På stasjonen som er koblet til båten, åpner du **Kilder** og slår på fartøydeling hvis du vil at andre skal se fartøyet. Fra bygg 119 på Mac og 98 i Field er både fartøydeling og rutedeling slått av når du kobler til et nytt nettverk. Åpne **Delingsinnstillinger** ved behov. Velg **Del ruten om bord** etter at den er lest eller bekreftet. Når du skjuler en markør, endrer du bare visningen på din egen enhet.
+4. På stasjonen som er koblet til fartøyet, åpner du **Kilder** og slår på fartøydeling hvis du vil at andre skal se fartøyet. Fra bygg 119 på Mac og 98 i Field er både fartøydeling og rutedeling slått av når du kobler til et nytt nettverk. Åpne **Delingsinnstillinger** ved behov. Velg **Del ruten om bord** etter at den er lest eller bekreftet. Når du skjuler en markør, endrer du bare visningen på din egen enhet.
 
-Hvis båten mangler, sjekk at stasjonen som deler data, er aktiv, at begge enheter er på samme private nettverk, og at kilden er synlig. En oppdatert posisjon krever ferske navigasjonsdata. På iPhone velger du et fartøy fra lista eller trykker på markøren for å se posisjon, spor, kurs og rapportert modus. Mottakeren er stasjonen som sender telemetrien. Operatøren vises separat.
+Hvis fartøyet mangler, sjekk at stasjonen som deler data, er aktiv, at begge enheter er på samme private nettverk, og at kilden er synlig. En oppdatert posisjon krever ferske navigasjonsdata. På iPhone velger du et fartøy fra lista eller trykker på markøren for å se posisjon, spor, kurs og rapportert modus. Mottakeren er stasjonen som sender telemetrien. Operatøren vises separat.
 
 ### Sett opp Relay
 
@@ -150,7 +150,7 @@ På en kompatibel kontrollstasjon åpner du **Team → Brukere → Fjernstyrt Ho
 
 Referanseoppsettet bruker en 12,9-tommers iPad Pro med M1 og en FTDI USB–UART-adapter med USB-ID `0403:6001` på 57 600 baud, 8N1, uten flytkontroll. To fysiske adaptere utvekslet telemetri og firmwareforespørsler med en Pixhawk via et RFDesign RFD868x-radiopar. Kontakt, pinnefordeling og signalnivå må passe radioen. USB-ID-en alene avgjør ikke om utstyret passer elektrisk.
 
-Aktiver Ægir Field-driveren under **Innstillinger → Generelt → Drivere** på iPaden hvis du blir bedt om det. Koble adapteren fra og til igjen, åpne **Fartøy** og velg adapteren ved behov. For nettverkstilkobling legger du inn TCP-adressen under **Fartøy**. Styring er verifisert med ArduRover 4.6.3 og 4.7.3 i båtkonfigurasjon.
+Aktiver Ægir Field-driveren under **Innstillinger → Generelt → Drivere** på iPaden hvis du blir bedt om det. Koble adapteren fra og til igjen, åpne **Fartøy** og velg adapteren ved behov. For nettverkstilkobling legger du inn TCP-adressen under **Fartøy**. Styring er verifisert på USV-er med ArduRover 4.6.3 og 4.7.3.
 
 ### Tilbakemelding og kontakt
 
