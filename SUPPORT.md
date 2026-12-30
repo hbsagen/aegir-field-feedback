@@ -11,6 +11,14 @@ This guide covers Ægir for Mac 0.1.0, Field 0.1.3 and View 0.1.2, submitted to 
 - **Ægir View for iPhone** shows shared vessels. A Mac, iPad or compatible Ægir Relay must send live data. The iPhone does not connect to a MAVLink radio.
 - **Ægir Relay** lets a Linux station receive data from up to five USB radios. Each radio can have its own operator. [Relay 0.7 setup guide](#set-up-relay)
 
+## Set up Server
+
+[Download Ægir Server for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/server-v0.1.0) for AMD64 or ARM64. Check the supplied SHA256SUMS and extract the matching archive. Run `./aegir-server --demo` and open [the local dashboard](http://127.0.0.1:8788/) to explore the interface with synthetic data.
+
+For live reports, follow the included README. Run `./setup.sh` with the private IPv4 address of the Linux host and a single-use key for your private Tailscale or Headscale network. Review the certificate and start the service with `docker compose up -d`. Open /wall for the shared display, /settings for administration or /manage for fleet groups and station settings. The server is optional and has no steering controls. Direct Relay administration requires a separately authorized Relay 0.9.4 or later.
+
+[Server guide and GIS settings](https://ravenforge.no/aegir/support/#server)
+
 ## Try it without a vessel
 
 On Mac, select **Start simulation**. In Field, open **Settings → Simulation → Start simulation**. In **Operations**, select **Enable vessel controls** if prompted, then open **Routes → Read Route**. The orange simulation label identifies synthetic data. End the simulation before connecting to a real vessel.
@@ -115,6 +123,14 @@ Veiledningen gjelder Ægir for Mac 0.1.0, Field 0.1.3 og View 0.1.2, som ble sen
 - **Ægir Field for iPad** lar deg planlegge og styre ute på vannet. Bruk fanen **Søk** for å finne kommandoer på norsk eller engelsk. Field krever iPadOS 18 eller nyere. Direkte USB krever en kompatibel iPad med M-seriebrikke.
 - **Ægir View for iPhone** viser delte fartøy. En Mac, iPad eller kompatibel Ægir Relay må sende data fra fartøyet. iPhonen har ingen direkte tilkobling til MAVLink-radioen.
 - **Ægir Relay** er en Linux-stasjon for opptil fem USB-radioer. Hver radio kan ha egen operatør. [Oppsett av Relay 0.7](#sett-opp-relay)
+
+### Sett opp Server
+
+[Last ned Ægir Server for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/server-v0.1.0) for AMD64 eller ARM64. Kontroller SHA256SUMS og pakk ut arkivet for din maskin. Kjør `./aegir-server --demo` og åpne [den lokale flåteoversikten](http://127.0.0.1:8788/) for å utforske grensesnittet med testdata.
+
+Følg README-filen i pakken for å koble til flåten. Kjør `./setup.sh` med Linux-maskinens private IPv4-adresse og en engangsnøkkel til det private Tailscale- eller Headscale-nettet. Kontroller sertifikatet og start med `docker compose up -d`. Åpne /wall for storskjerm, /settings for administrasjon eller /manage for flåtegrupper og stasjoner. Serveren er valgfri og har ingen styring av fartøy. Direkte administrasjon av Relay krever godkjenning på stasjonen og versjon 0.9.4 eller nyere.
+
+[Veiledning for Server og GIS](https://ravenforge.no/aegir/no/support/#server)
 
 ### Prøv uten fartøy
 
