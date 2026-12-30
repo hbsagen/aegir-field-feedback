@@ -2,14 +2,16 @@
 
 [Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md) · [Report a security issue privately](SECURITY.md)
 
-[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-141) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
+[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-170) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
-This guide covers Ægir for Mac 0.1.0, Field 0.1.4 and View 0.1.3. If you have an earlier version, some controls may be missing.
+This guide covers Ægir for Mac 0.1.0 (170), Field 0.1.4 and View 0.1.3. If you have an earlier version, some controls may be missing.
 
 - **Ægir for Mac** brings route planning, survey lines, vessel controls, telemetry, recordings and analysis together. Press **Command-K** to search for commands across the app.
 - **Ægir Field for iPad** lets you plan and operate on the water. Use **Search** to find a command in English or Norwegian. Field requires iPadOS 18 or later. For direct USB, use a compatible iPad with an M-series chip.
 - **Ægir View for iPhone** shows shared vessels. A Mac, iPad or compatible Ægir Relay must send live data. The iPhone does not connect to a MAVLink radio.
 - **Ægir Relay** lets a Linux station receive data from up to five USB radios. Each radio can have its own operator. [Relay 0.7 setup guide](#set-up-relay)
+
+Mac build 170 includes a [notarized download](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-170/aegir-0.1.0-170-macos-arm64.zip) for Apple silicon on macOS 27.2 or later. Click the clock for local time, Zulu or offsets. Select **Confirm status** on the vessel card to record a shutdown or loss. The Mac setup guide links to the Linux Relay package for manual installation.
 
 ## Set up Server
 
@@ -115,14 +117,16 @@ Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or he
 
 ## Norsk kundestøtte
 
-[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-141) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
+[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-170) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
-Veiledningen gjelder Ægir for Mac 0.1.0, Field 0.1.4 og View 0.1.3. I eldre versjoner kan enkelte valg mangle.
+Veiledningen gjelder Ægir for Mac 0.1.0 (170), Field 0.1.4 og View 0.1.3. I eldre versjoner kan enkelte valg mangle.
 
 - **Ægir for Mac** samler ruteplanlegging, kartlegging, styring, telemetri, opptak og analyse. Trykk **⌘K** for å søke etter kommandoer i hele appen.
 - **Ægir Field for iPad** lar deg planlegge og styre ute på vannet. Bruk fanen **Søk** for å finne kommandoer på norsk eller engelsk. Field krever iPadOS 18 eller nyere. Direkte USB krever en kompatibel iPad med M-seriebrikke.
 - **Ægir View for iPhone** viser delte fartøy. En Mac, iPad eller kompatibel Ægir Relay må sende data fra fartøyet. iPhonen har ingen direkte tilkobling til MAVLink-radioen.
 - **Ægir Relay** er en Linux-stasjon for opptil fem USB-radioer. Hver radio kan ha egen operatør. [Oppsett av Relay 0.7](#sett-opp-relay)
+
+[Mac-bygg 170](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-170/aegir-0.1.0-170-macos-arm64.zip) er notarisert og krever Apple-chip og macOS 27.2 eller nyere. Trykk på klokken for lokal tid, Zulu eller tidsforskyvninger. Velg **Bekreft status** på fartøykortet for å registrere avstengning eller tap. Oppsettsveiledningen på Mac lenker til Linux-pakken for manuell installasjon av Relay.
 
 ### Sett opp Server
 
