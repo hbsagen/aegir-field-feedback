@@ -4,7 +4,7 @@
 
 [Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-141) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
-This guide covers Ægir for Mac 0.1.0, Field 0.1.3 and View 0.1.2, submitted to Apple on December 25, 2026. If you have an earlier version, some controls may be missing.
+This guide covers Ægir for Mac 0.1.0, Field 0.1.4 and View 0.1.3. If you have an earlier version, some controls may be missing.
 
 - **Ægir for Mac** brings route planning, survey lines, vessel controls, telemetry, recordings and analysis together. Press **Command-K** to search for commands across the app.
 - **Ægir Field for iPad** lets you plan and operate on the water. Use **Search** to find a command in English or Norwegian. Field requires iPadOS 18 or later. For direct USB, use a compatible iPad with an M-series chip.
@@ -66,16 +66,16 @@ Example for direct sharing on a dedicated Ægir network.
 
 ## Set up Relay
 
-[Relay 0.9.2](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.2) is the current standalone Linux release. Follow the [Linux guide](https://github.com/hbsagen/aegir/blob/2f74bf2/services/relay/README.md) for this package. It publishes confirmed route completion when the controller supplies a matching mission ID. If the Mac asks for a specific archive, use the version and checksum shown in Ægir. The links below are for older Mac builds that request 0.7.0.
+[Relay 0.9.4](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.4) is the current standalone Linux release. Use the README included in the archive. A designated Ægir Server can manage station and radio settings when authorized on the station. It publishes confirmed route completion when the controller supplies a matching mission ID. If the Mac asks for a specific archive, use the version and checksum shown in Ægir. For earlier builds, select the required version from the [release list](https://github.com/hbsagen/aegir-field-feedback/releases).
 
 Use a 64-bit Raspberry Pi OS or Linux computer with systemd, SSH and permission to access the serial adapters. Connect the station to the same authorized Tailscale or Headscale network as the apps. The station can join before any radio is attached.
 
 1. On an enrolled Mac with network administration configured, open **Network Map → Add device → Add Relay**. Choose ARM64 for a compatible Raspberry Pi or AMD64 for x86-64 Linux.
 2. If the Mac has the Relay package, give the station a name and enter the SSH user, host and port. Choose **Copy setup command** and paste it into Terminal on the Mac within ten minutes. Keep Ægir open. Verify the SSH host fingerprint before signing in.
-3. If the Mac asks for a package, download [ARM64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/aegir-relay-0.7.0-linux-arm64.tar.gz) or [AMD64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/aegir-relay-0.7.0-linux-amd64.tar.gz) and [SHA256SUMS](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/SHA256SUMS). Keep the archive compressed. Choose **Copy via SSH**, enter the station details and use **Choose file…** if the archive is outside Downloads. Run the displayed transfer command in Terminal on the Mac. Choose **Next** for installation on Linux and **Invite existing station** on the Mac after setup.
+3. If the Mac requests 0.9.4, download [ARM64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.9.4/aegir-relay-0.9.4-linux-arm64.tar.gz) or [AMD64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.9.4/aegir-relay-0.9.4-linux-amd64.tar.gz) and [SHA256SUMS](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.9.4/SHA256SUMS). Keep the archive compressed. Choose **Copy via SSH**, enter the station details and use **Choose file…** if the archive is outside Downloads. Run the displayed transfer command in Terminal on the Mac. Choose **Next** for installation on Linux and **Invite existing station** on the Mac after setup.
 4. Return to **Network Map** and refresh. Connect radios with stable USB serial identifiers. Each USV appears after Relay receives its heartbeat. On an automatic Relay 0.8 station, Field devices on the private network can take control as soon as the USV is available. Relay 0.7 and manually configured stations use individual operator grants.
 
-For Mac build 119, use step 3. If Safari unpacks the archive, use the original compressed file or download it again with **Download Linked File As…**. Verify the package in Terminal on the Mac before transfer. With both files in Downloads, run `cd ~/Downloads && shasum -a 256 -c SHA256SUMS --ignore-missing` and check that the selected archive reports OK.
+For Mac build 119, use the archive requested by that build. If Safari unpacks the archive, use the original compressed file or download it again with **Download Linked File As…**. Verify the package in Terminal on the Mac before transfer. With both files in Downloads, run `cd ~/Downloads && shasum -a 256 -c SHA256SUMS --ignore-missing` and check that the selected archive reports OK.
 
 The automated setup uses a user-level service. For manually installed stations, check that the service can continue after logout. See the access instructions below before enabling control.
 
@@ -117,7 +117,7 @@ Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or he
 
 [Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-141) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
-Veiledningen gjelder Ægir for Mac 0.1.0, Field 0.1.3 og View 0.1.2, som ble sendt inn til Apple 25. desember 2026. I eldre versjoner kan enkelte valg mangle.
+Veiledningen gjelder Ægir for Mac 0.1.0, Field 0.1.4 og View 0.1.3. I eldre versjoner kan enkelte valg mangle.
 
 - **Ægir for Mac** samler ruteplanlegging, kartlegging, styring, telemetri, opptak og analyse. Trykk **⌘K** for å søke etter kommandoer i hele appen.
 - **Ægir Field for iPad** lar deg planlegge og styre ute på vannet. Bruk fanen **Søk** for å finne kommandoer på norsk eller engelsk. Field krever iPadOS 18 eller nyere. Direkte USB krever en kompatibel iPad med M-seriebrikke.
@@ -153,16 +153,16 @@ Hvis fartøyet mangler, sjekk at stasjonen som deler data, er aktiv, at begge en
 
 ### Sett opp Relay
 
-[Relay 0.9.2](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.2) er den nyeste frittstående Linux-utgaven. Bruk [Linux-veiledningen](https://github.com/hbsagen/aegir/blob/2f74bf2/services/relay/README.md) for denne pakken. Den deler bekreftet rutefullføring når kontrolleren oppgir riktig rute-ID. Hvis Mac-en ber om en bestemt pakke, bruker du versjonen og kontrollsummen som vises i Ægir. Lenkene nedenfor gjelder eldre Mac-bygg som ber om 0.7.0.
+[Relay 0.9.4](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.4) er den nyeste frittstående Linux-utgaven. Bruk README-filen i arkivet. En utpekt Ægir Server kan administrere stasjon og radioer etter godkjenning på stasjonen. Den deler bekreftet rutefullføring når kontrolleren oppgir riktig rute-ID. Hvis Mac-en ber om en bestemt pakke, bruker du versjonen og kontrollsummen som vises i Ægir. For eldre bygg velger du riktig versjon i [utgivelseslisten](https://github.com/hbsagen/aegir-field-feedback/releases).
 
 Bruk en 64-bits maskin med Raspberry Pi OS eller Linux, systemd, SSH og tilgang til serieadapterne. Koble stasjonen til det samme godkjente Tailscale- eller Headscale-nettverket som appene. Du kan koble til stasjonen før du setter inn radioene.
 
 1. Åpne **Nettverkskart → Legg til enhet → Legg til Relay** på en tilkoblet Mac med nettverksadministrasjon satt opp. Velg ARM64 for en kompatibel Raspberry Pi eller AMD64 for x86-64 Linux.
 2. Hvis Mac-en har Relay-pakken, gir du stasjonen et navn og oppgir SSH-bruker, vertsnavn og port. Kopier oppsettskommandoen og lim den inn i Terminal på Mac-en innen ti minutter. La Ægir stå åpen. Kontroller SSH-vertens fingeravtrykk før du logger inn.
-3. Hvis Mac-en ber om en pakke, laster du ned [ARM64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/aegir-relay-0.7.0-linux-arm64.tar.gz) eller [AMD64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/aegir-relay-0.7.0-linux-amd64.tar.gz) og [SHA256SUMS](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.7.0/SHA256SUMS). La arkivet være pakket. Velg **Kopier via SSH**, fyll inn stasjonsopplysningene og bruk **Velg fil…** hvis arkivet ligger utenfor Nedlastinger. Kjør kommandoen i Terminal på Mac-en. Velg **Neste** for installasjon på Linux, og inviter den eksisterende stasjonen fra Mac-en etter oppsettet.
+3. Hvis Mac-en ber om versjon 0.9.4, laster du ned [ARM64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.9.4/aegir-relay-0.9.4-linux-arm64.tar.gz) eller [AMD64](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.9.4/aegir-relay-0.9.4-linux-amd64.tar.gz) og [SHA256SUMS](https://github.com/hbsagen/aegir-field-feedback/releases/download/relay-v0.9.4/SHA256SUMS). La arkivet være pakket. Velg **Kopier via SSH**, fyll inn stasjonsopplysningene og bruk **Velg fil…** hvis arkivet ligger utenfor Nedlastinger. Kjør kommandoen i Terminal på Mac-en. Velg **Neste** for installasjon på Linux, og inviter den eksisterende stasjonen fra Mac-en etter oppsettet.
 4. Gå tilbake til **Nettverkskart** og oppdater. Koble til radioer med stabile USB-serieidentifikatorer. Hvert fartøy vises når Relay mottar hjerteslag fra det. På en automatisk Relay 0.8-stasjon kan Field-enheter på det private nettet ta kontroll så snart fartøyet er tilgjengelig. Relay 0.7 og manuelt konfigurerte stasjoner bruker individuelle tilganger.
 
-På Mac-bygg 119 bruker du trinn 3. Hvis Safari pakker ut arkivet, velger du den opprinnelige filen eller laster den ned på nytt med **Last ned koblet fil som …**. Kontroller pakken i Terminal på Mac-en før overføring. Når begge filene ligger i Nedlastinger, kjører du `cd ~/Downloads && shasum -a 256 -c SHA256SUMS --ignore-missing` og ser etter OK ved filnavnet.
+På Mac-bygg 119 bruker du arkivet dette bygget ber om. Hvis Safari pakker ut arkivet, velger du den opprinnelige filen eller laster den ned på nytt med **Last ned koblet fil som …**. Kontroller pakken i Terminal på Mac-en før overføring. Når begge filene ligger i Nedlastinger, kjører du `cd ~/Downloads && shasum -a 256 -c SHA256SUMS --ignore-missing` og ser etter OK ved filnavnet.
 
 Automatisk oppsett bruker en tjeneste som kjører under Linux-brukeren. Ved manuell installasjon må du kontrollere at tjenesten fortsetter etter utlogging. Se tilgangsvalgene nedenfor før du aktiverer styring.
 
