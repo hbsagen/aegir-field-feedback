@@ -2,7 +2,7 @@
 
 [Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md) · [Report a security issue privately](SECURITY.md)
 
-[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
+[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
 
 This guide covers Ægir for Mac 0.1.0 (193), Field 0.1.5 and View 0.1.4. If you have an earlier version, some controls may be missing.
 
@@ -118,7 +118,7 @@ Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or he
 
 ## Norsk kundestøtte
 
-[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
+[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
 
 Veiledningen gjelder Ægir for Mac 0.1.0 (193), Field 0.1.5 og View 0.1.4. I eldre versjoner kan enkelte valg mangle.
 

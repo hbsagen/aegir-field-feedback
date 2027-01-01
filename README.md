@@ -8,7 +8,7 @@ Use this tracker to report a problem or suggest an improvement.
 - [Download Ægir for Mac 0.1.0 (193)](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-193/aegir-0.1.0-193-macos-arm64.zip) · [Installation and checksums](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · Apple silicon, macOS 27.2 or later
 - [Download Ægir Relay 0.9.16 for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.16) · [Setup](SUPPORT.md#set-up-relay) · [Norsk veiledning](SUPPORT.md#sett-opp-relay)
 - [Download Ægir Server 0.1.4 for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/server-v0.1.4) · [Setup](SUPPORT.md#set-up-server) · [Norsk veiledning](SUPPORT.md#sett-opp-server)
-- [Ægir Field 0.1.5 for iPad](https://apps.apple.com/app/id6847172908) · [Ægir View 0.1.4 for iPhone](https://apps.apple.com/app/id6849690946)
+- [Ægir Field 0.1.5 for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [Ægir View 0.1.4 for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
 - [Report a security issue privately](SECURITY.md)
 - [Report a bug](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=bug_report.yml)
 - [Request a feature](https://github.com/hbsagen/aegir-field-feedback/issues/new?template=feature_request.yml)
