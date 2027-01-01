@@ -2,7 +2,7 @@
 
 [Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md) · [Report a security issue privately](SECURITY.md)
 
-[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/id6847173908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
+[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
 This guide covers Ægir for Mac 0.1.0 (193), Field 0.1.5 and View 0.1.4. If you have an earlier version, some controls may be missing.
 
@@ -102,6 +102,8 @@ On a compatible controlling station, open **Team → Users → Remote Hold acces
 
 ## Tested USB setup
 
+[Guide to the RFD868x USB link](https://ravenforge.no/aegir/field/)
+
 The reference setup uses a 12.9-inch iPad Pro with M1 and an FTDI USB–UART adapter with USB ID `0403:6001` at 57,600 baud, 8N1, without flow control. Two physical adapters exchanged telemetry and firmware responses with a Pixhawk over an RFDesign RFD868x radio pair. Match the connector, pinout and signal level to your radio. The USB ID alone cannot establish electrical compatibility.
 
 Enable the Ægir Field driver in **Settings → General → Drivers** on iPad if prompted. Unplug and reconnect the adapter, then open **Vessel** and select the adapter if needed. For a network connection, enter the TCP endpoint in **Vessel**. Vessel controls have been tested with USVs running ArduRover 4.6.3 and 4.7.3.
@@ -116,7 +118,7 @@ Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or he
 
 ## Norsk kundestøtte
 
-[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/id6847173908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
+[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/id6847172908) · [View for iPhone](https://apps.apple.com/app/id6849690946)
 
 Veiledningen gjelder Ægir for Mac 0.1.0 (193), Field 0.1.5 og View 0.1.4. I eldre versjoner kan enkelte valg mangle.
 
@@ -189,6 +191,8 @@ På en godkjent Mac eller iPad åpner du **Operasjoner → Fartøy**, velger Rel
 På en kompatibel kontrollstasjon åpner du **Team → Brukere → Fjernstyrt Hold-tilgang** og velger **Tillat fjernforespørsler om Hold**. Del tilgangskoden privat. I View legger du inn koden under **Team → Brukere → Fjernstyrt Hold-tilgang** og velger **Legg til Hold-tilgang**. Velg fartøyet, trykk **Be om Hold** og kontroller målet før du bekrefter. Sjekk rapportert modus. Utfallet kan være uavklart ved forbindelsesbrudd. Ha uavhengig styring tilgjengelig.
 
 ### Testet USB-oppsett
+
+[Veiledning for RFD868x over USB](https://ravenforge.no/aegir/no/field/)
 
 Referanseoppsettet bruker en 12,9-tommers iPad Pro med M1 og en FTDI USB–UART-adapter med USB-ID `0403:6001` på 57 600 baud, 8N1, uten flytkontroll. To fysiske adaptere utvekslet telemetri og firmwareforespørsler med en Pixhawk via et RFDesign RFD868x-radiopar. Kontakt, pinnefordeling og signalnivå må passe radioen. USB-ID-en alene avgjør ikke om utstyret passer elektrisk.
 
