@@ -2,16 +2,16 @@
 
 [Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md) · [Report a security issue privately](SECURITY.md)
 
-[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
+[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-197) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
 
-This guide covers Ægir for Mac 0.1.0 (193), Field 0.1.5 and View 0.1.4. If you have an earlier version, some controls may be missing.
+This guide covers Ægir for Mac 0.1.0 (197), Field 0.1.5 and View 0.1.4. If you have an earlier version, some controls may be missing.
 
 - **Ægir for Mac** brings route planning, survey lines, vessel controls, telemetry, recordings and analysis together. Press **Command-K** to search for commands across the app.
 - **Ægir Field for iPad** lets you plan and operate on the water. Use **Search** to find a command in English or Norwegian. Field requires iPadOS 18 or later. For direct USB, use a compatible iPad with an M-series chip.
 - **Ægir View for iPhone** shows shared vessels. A Mac, iPad or compatible Ægir Relay must send live data. The iPhone does not connect to a MAVLink radio.
 - **Ægir Relay** lets a Linux station receive data from up to five USB radios. Each radio can have its own operator. [Relay setup guide](#set-up-relay)
 
-Mac build 193 includes a [notarized download](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-193/aegir-0.1.0-193-macos-arm64.zip) for Apple silicon on macOS 27.2 or later. Click the clock for local time, Zulu or offsets. Select **Confirm status** on the vessel card to record a shutdown or loss. The Mac setup guide links to the Linux Relay package for manual installation. The Operations panel follows the selected network vessel. An arrow shows the vessel’s heading. A dot marks a missing heading and a muted symbol shows a last known position.
+Mac build 197 includes a [notarized download](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-197/aegir-0.1.0-197-macos-arm64.zip) for Apple silicon on macOS 27.2 or later. Click the clock for local time, Zulu or offsets. Select **Confirm status** on the vessel card to record a shutdown or loss. The Mac setup guide links to the Linux Relay package for manual installation. The Operations panel follows the selected network vessel. An arrow shows the vessel’s heading. A dot marks a missing heading and a muted symbol shows a last known position.
 
 In **Vessels**, taking control keeps you on the same page. For an armed USV in Hold, choose **Mode → AUTO · Onboard route** to verify the route on that USV without replacing the local draft. **Route Planning → Start route** checks the local draft against the route on board. Confirm the start separately.
 
@@ -41,6 +41,15 @@ On Mac, open **Network Setup → Sign in with Tailscale**. On Field 0.1.5 and Vi
 4. On the station connected to the USV, open **Sources** and turn on vessel sharing to let others see it. In Mac build 119 and Field build 98, both vessel and route sharing start off for new networks. Expand **Sharing settings** if needed. Use **Share my onboard route** to share a route after reading or verifying it. Hiding a marker on your map only changes your own display.
 
 If no vessel appears, check that the publisher is running, both devices are on the same private network and the source is visible. A live position needs a fresh navigation fix. On iPhone, select **Vessels** or tap a marker for position, track, heading, reported mode and other available data. **Receiver** identifies the station sending telemetry. The operator is shown separately.
+
+### Device key expiry
+
+On Mac, open **Network Setup → Manage devices**. Each device shows its deadline and time remaining, or whether expiry is off. Choose **Key expiry…** to change one device. This requires administrator write access. An invitation has a separate deadline.
+
+Choose **Keep stations connected…** to review approved Relay and Server stations together. Select the stations you want to manage.
+
+- **Tailscale**. Choose **Disable expiry** to keep the selected stations connected without a key deadline. The change takes effect without restarting the stations. To restore the original future deadline, open **Key expiry…** on that device. To obtain a new deadline, sign in again on the device.
+- **Headscale**. In versions 0.28 and 0.29, **Enable automatic renewal** checks the selected stations when Ægir starts and daily while the Mac app is open. With 30 days or less remaining, Ægir adds 180 days to the deadline. **Stop renewal** keeps the current deadline.
 
 ### Tailscale access controls
 
@@ -72,7 +81,7 @@ Example for direct sharing on a dedicated Ægir network.
 
 ## Set up Relay
 
-Download [Relay 0.9.16](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.16) for Linux on ARMv7, ARM64 or AMD64. Select the architecture of the Docker engine for a Docker installation. Check the archive against SHA256SUMS. The README covers new installations and upgrades. Retain your station identity and private state.
+Download [Relay 0.9.17](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.17) for Linux on ARMv7, ARM64 or AMD64. Select the architecture of the Docker engine for a Docker installation. Check the archive against SHA256SUMS. The README covers new installations and upgrades. Retain your station identity and private state.
 
 1. On Mac, open **Network Map → Add device → Add Relay**. Choose a Linux service, Docker or Docker with updates. The last option allows the managing Mac to deliver signed packages over the private network.
 2. For SSH, verify the host fingerprint and run the copied setup command in Terminal. For a station without SSH, save the setup folder, copy the entire folder to the Linux computer and run `sh install.sh` there. Approve the first connection on the same private network.
@@ -118,16 +127,16 @@ Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or he
 
 ## Norsk kundestøtte
 
-[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
+[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-197) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
 
-Veiledningen gjelder Ægir for Mac 0.1.0 (193), Field 0.1.5 og View 0.1.4. I eldre versjoner kan enkelte valg mangle.
+Veiledningen gjelder Ægir for Mac 0.1.0 (197), Field 0.1.5 og View 0.1.4. I eldre versjoner kan enkelte valg mangle.
 
 - **Ægir for Mac** samler ruteplanlegging, kartlegging, styring, telemetri, opptak og analyse. Trykk **⌘K** for å søke etter kommandoer i hele appen.
 - **Ægir Field for iPad** lar deg planlegge og styre ute på vannet. Bruk fanen **Søk** for å finne kommandoer på norsk eller engelsk. Field krever iPadOS 18 eller nyere. Direkte USB krever en kompatibel iPad med M-seriebrikke.
 - **Ægir View for iPhone** viser delte fartøy. En Mac, iPad eller kompatibel Ægir Relay må sende data fra fartøyet. iPhonen har ingen direkte tilkobling til MAVLink-radioen.
 - **Ægir Relay** er en Linux-stasjon for opptil fem USB-radioer. Hver radio kan ha egen operatør. [Oppsett av Relay](#sett-opp-relay)
 
-[Mac-bygg 193](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-193/aegir-0.1.0-193-macos-arm64.zip) er notarisert og krever Apple-chip og macOS 27.2 eller nyere. Trykk på klokken for lokal tid, Zulu eller tidsforskyvninger. Velg **Bekreft status** på fartøykortet for å registrere avstengning eller tap. Oppsettsveiledningen på Mac lenker til Linux-pakken for manuell installasjon av Relay. Panelet i Operations følger fartøyet du velger på nettverket. En pil viser fartøyets heading. En prikk betyr at heading mangler, og et nedtonet symbol viser sist kjente posisjon.
+[Mac-bygg 197](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-197/aegir-0.1.0-197-macos-arm64.zip) er notarisert og krever Apple-chip og macOS 27.2 eller nyere. Trykk på klokken for lokal tid, Zulu eller tidsforskyvninger. Velg **Bekreft status** på fartøykortet for å registrere avstengning eller tap. Oppsettsveiledningen på Mac lenker til Linux-pakken for manuell installasjon av Relay. Panelet i Operations følger fartøyet du velger på nettverket. En pil viser fartøyets heading. En prikk betyr at heading mangler, og et nedtonet symbol viser sist kjente posisjon.
 
 Når du tar kontroll under **Fartøy**, blir du på samme side. Velg **Modus → AUTO · Rute om bord** for å kontrollere ruta på det armerte fartøyet i Hold. Det lokale utkastet beholdes. **Ruteplanlegging → Start rute** sammenligner utkastet med ruta om bord. Bekreft starten separat.
 
@@ -160,9 +169,20 @@ Statuslinjen skiller mellom en forespørsel, bekreftet mottak og bekreftet resul
 
 Hvis fartøyet mangler, sjekk at stasjonen som deler data, er aktiv, at begge enheter er på samme private nettverk, og at kilden er synlig. En oppdatert posisjon krever ferske navigasjonsdata. På iPhone velger du et fartøy fra lista eller trykker på markøren for å se posisjon, spor, kurs og rapportert modus. Mottakeren er stasjonen som sender telemetrien. Operatøren vises separat.
 
+<a name="nokkelutlop-for-enheter"></a>
+
+### Nøkkelutløp for enheter
+
+Åpne **Nettverksoppsett → Administrer enheter** på Mac. Ved hver enhet ser du fristen og hvor lang tid som gjenstår, eller om utløp er slått av. Velg **Nøkkelutløp…** for å endre én enhet. Du trenger skrivetilgang som administrator. Invitasjoner har en egen frist.
+
+Velg **Hold stasjonene tilkoblet…** for å se de godkjente Relay- og Server-stasjonene samlet. Velg hvilke stasjoner du vil administrere.
+
+- **Tailscale**. Velg **Slå av utløp** for å gi de valgte stasjonene tilgang uten utløpsdato. Endringen gjelder med en gang, uten omstart. Du kan gjeninnføre den opprinnelige fristen under **Nøkkelutløp…** hvis fristen fortsatt ligger frem i tid. Logg inn på enheten på nytt for å få en ny frist.
+- **Headscale**. I versjon 0.28 og 0.29 sjekker **Slå på automatisk fornyelse** de valgte stasjonene ved oppstart og daglig mens Ægir er åpen på Mac-en. Når det er 30 dager eller mindre igjen, forlenger Ægir fristen med 180 dager. **Stopp fornyelse** beholder gjeldende frist.
+
 ### Sett opp Relay
 
-Last ned [Relay 0.9.16](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.16) for Linux på ARMv7, ARM64 eller AMD64. Ved Docker-installasjon velger du arkitekturen til Docker-motoren. Kontroller arkivet mot SHA256SUMS. README-filen beskriver oppsett og oppgradering. Behold stasjonens identitet og private data.
+Last ned [Relay 0.9.17](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.17) for Linux på ARMv7, ARM64 eller AMD64. Ved Docker-installasjon velger du arkitekturen til Docker-motoren. Kontroller arkivet mot SHA256SUMS. README-filen beskriver oppsett og oppgradering. Behold stasjonens identitet og private data.
 
 1. Åpne **Nettverkskart → Legg til enhet → Legg til Relay** på Mac. Velg Linux-tjeneste, Docker eller Docker med oppdateringer. Det siste valget lar Mac-en som satte opp stasjonen, sende signerte pakker over det private nettverket.
 2. Med SSH kontrollerer du vertens fingeravtrykk og kjører den kopierte oppsettskommandoen i Terminal. Uten SSH lagrer du oppsettsmappen, kopierer hele mappen til Linux-maskinen og kjører `sh install.sh` der. Godkjenn første tilkobling på samme private nettverk.

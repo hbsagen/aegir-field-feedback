@@ -26,7 +26,7 @@ The app stores station names, identifiers, chat blocks and operator permissions 
 
 ### Network administration
 
-If you use Mac network administration, Ægir contacts the configured Tailscale or Headscale service with your administration credentials to list devices and manage enrollment. Those credentials and pending invitations are stored in Keychain on the Mac. A setup invitation contains the network address and temporary enrollment information. A managed device may also include a registration identifier in its network name so the Mac can confirm that it joined. Share invitations only with the intended recipient.
+If you use Mac network administration, Ægir contacts the configured Tailscale or Headscale service with your administration credentials to list devices, manage enrollment and check network key expiry. If you enable automatic Headscale renewal, Ægir stores the selected station identifiers in Keychain and checks their deadlines while the Mac app is open. Those credentials and pending invitations are stored in Keychain on the Mac. A setup invitation contains the network address and temporary enrollment information. A managed device may also include a registration identifier in its network name so the Mac can confirm that it joined. Share invitations only with the intended recipient.
 
 ### Remote Hold
 
@@ -76,7 +76,7 @@ Appen lagrer stasjonsnavn, identifikatorer, chatblokkeringer og operatørtillate
 
 ### Nettverksadministrasjon
 
-Hvis du bruker nettverksadministrasjon på Mac, kontakter Ægir valgt Tailscale- eller Headscale-tjeneste med administratortilgangen din for å hente enhetslista og registrere enheter. Tilgangsopplysningene og ventende invitasjoner lagres i Nøkkelring på Mac-en. En invitasjon inneholder nettverksadressen og midlertidige opplysninger for tilkobling. En administrert enhet kan også ta med en registreringsidentifikator i nettverksnavnet slik at Mac-en kan bekrefte at enheten har koblet seg til. Del invitasjonen bare med den tiltenkte mottakeren.
+Hvis du bruker nettverksadministrasjon på Mac, kontakter Ægir valgt Tailscale- eller Headscale-tjeneste med administratortilgangen din for å hente enhetslista, registrere enheter og sjekke nøkkelutløp. Slår du på automatisk fornyelse med Headscale, lagrer Ægir identifikatorene til valgte stasjoner i Nøkkelring og sjekker fristene mens Mac-appen er åpen. Tilgangsopplysningene og ventende invitasjoner lagres i Nøkkelring på Mac-en. En invitasjon inneholder nettverksadressen og midlertidige opplysninger for tilkobling. En administrert enhet kan også ta med en registreringsidentifikator i nettverksnavnet slik at Mac-en kan bekrefte at enheten har koblet seg til. Del invitasjonen bare med den tiltenkte mottakeren.
 
 ### Hold fra View
 
