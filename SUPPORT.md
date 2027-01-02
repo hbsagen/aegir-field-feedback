@@ -59,7 +59,7 @@ Open [Access controls → JSON editor](https://console.tailscale.com/admin/acls/
 
 - `tagOwners` defines who may assign a tag. `grants` defines network access. A rule with `"src": ["*"], "dst": ["*"], "ip": ["*"]` permits broad access. Grants are cumulative.
 - Allow **TCP 39736** between participating Ægir nodes for direct sharing and messaging. Relay control additionally uses **TCP 39737** from approved operator stations to the relevant Relay. Ægir checks operator permissions and reservations separately.
-- Keep a private backup of the current policy. Check tags in **Machines**. The example below assumes a dedicated network where every Ægir node has `tag:aegir`. It covers direct sharing only. Preserve required access for other services on an existing network. Inspect **Preview changes** and **Preview rules** before saving. Check **Network Map** and the source sharing switches afterwards.
+- Keep a private backup of the current policy. Check tags in **Machines**. The example below assumes a dedicated network where every Ægir node has `tag:aegir`. It covers sharing and Relay control for a dedicated, trusted Ægir network. On a mixed network, scope TCP 39737 to operators and their Relays. Preserve required access for other services on an existing network. Inspect **Preview changes** and **Preview rules** before saving. Check **Network Map** and the source sharing switches afterwards.
 - For invitations from Mac, create an [OAuth client](https://tailscale.com/docs/features/oauth-clients) under **Settings → Trust credentials**. Use the same permitted tag for **Auth Keys** and **Devices → Core**. Invitations need Auth Keys write access. Device inventory needs Devices → Core read access. Approval and removal require write access. Enter the client ID, secret and tag in **Network Map → Add device → Manage devices** on Mac. Keep credentials out of the policy.
 
 Example for direct sharing on a dedicated Ægir network.
@@ -73,7 +73,7 @@ Example for direct sharing on a dedicated Ægir network.
     {
       "src": ["tag:aegir"],
       "dst": ["tag:aegir"],
-      "ip": ["tcp:39736"]
+      "ip": ["tcp:39736", "tcp:39737"]
     }
   ]
 }
