@@ -2,22 +2,22 @@
 
 [Norsk kundestøtte](#norsk-kundestotte) · [Privacy Policy](PRIVACY.md) · [Report a security issue privately](SECURITY.md)
 
-[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-197) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
+[Explore the Ægir family](https://ravenforge.no/aegir/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-198) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
 
-This guide covers Ægir for Mac 0.1.0 (197), Field 0.1.5 and View 0.1.4. If you have an earlier version, some controls may be missing.
+This guide covers Ægir for Mac 0.1.0 (198), Field 0.1.5 and View 0.1.4. If you have an earlier version, some controls may be missing.
 
 - **Ægir for Mac** brings route planning, survey lines, vessel controls, telemetry, recordings and analysis together. Press **Command-K** to search for commands across the app.
 - **Ægir Field for iPad** lets you plan and operate on the water. Use **Search** to find a command in English or Norwegian. Field requires iPadOS 18 or later. For direct USB, use a compatible iPad with an M-series chip.
 - **Ægir View for iPhone** shows shared vessels. A Mac, iPad or compatible Ægir Relay must send live data. The iPhone does not connect to a MAVLink radio.
 - **Ægir Relay** lets a Linux station receive data from up to five USB radios. Each radio can have its own operator. [Relay setup guide](#set-up-relay)
 
-Mac build 197 includes a [notarized download](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-197/aegir-0.1.0-197-macos-arm64.zip) for Apple silicon on macOS 27.2 or later. Click the clock for local time, Zulu or offsets. Select **Confirm status** on the vessel card to record a shutdown or loss. The Mac setup guide links to the Linux Relay package for manual installation. The Operations panel follows the selected network vessel. An arrow shows the vessel’s heading. A dot marks a missing heading and a muted symbol shows a last known position.
+Mac build 198 includes a [notarized download](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-198/aegir-0.1.0-198-macos-arm64.zip) for Apple silicon on macOS 27.2 or later. Click the clock for local time, Zulu or offsets. Select **Confirm status** on the vessel card to record a shutdown or loss. The Mac setup guide links to the Linux Relay package for manual installation. The Operations panel follows the selected network vessel. An arrow shows the vessel’s heading. A dot marks a missing heading and a muted symbol shows a last known position.
 
 In **Vessels**, taking control keeps you on the same page. For an armed USV in Hold, choose **Mode → AUTO · Onboard route** to verify the route on that USV without replacing the local draft. **Route Planning → Start route** checks the local draft against the route on board. Confirm the start separately.
 
 ## Set up Server
 
-[Download Ægir Server for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/server-v0.2.0) for AMD64 or ARM64. Check the supplied SHA256SUMS and extract the matching archive. Run `./aegir-server --demo` and open [the local dashboard](http://127.0.0.1:8788/) to explore the interface with synthetic data.
+[Download Ægir Server for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/server-v0.2.1) for AMD64 or ARM64. Check the supplied SHA256SUMS and extract the matching archive. Run `./aegir-server --demo` and open [the local dashboard](http://127.0.0.1:8788/) to explore the interface with synthetic data.
 
 For live reports, follow the included README. Run `./setup.sh` with the private IPv4 address of the Linux host. Press Return at the key prompt for Tailscale and approve the station in your browser. For Headscale, use a single-use observer key. Review the certificate and start the service with `docker compose up -d`. Open /operations for the officer’s fleet map and messages using the separate https/officer-access password. Open /wall for the shared display, /settings for administration or /manage for fleet groups and station settings. The server is optional and has no steering controls. Direct Relay administration requires a separately authorized Relay 0.9.4 or later.
 
@@ -83,7 +83,7 @@ Example for direct sharing on a dedicated Ægir network.
 
 ## Set up Relay
 
-Download [Relay 0.9.17](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.17) for Linux on ARMv7, ARM64 or AMD64. Select the architecture of the Docker engine for a Docker installation. Check the archive against SHA256SUMS. The README covers new installations and upgrades. Retain your station identity and private state.
+Download [Relay 0.9.18](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.18) for Linux on ARMv7, ARM64 or AMD64. Select the architecture of the Docker engine for a Docker installation. Check the archive against SHA256SUMS. The README covers new installations and upgrades. Retain your station identity and private state.
 
 1. On Mac, open **Network Map → Add device → Add Relay**. Choose a Linux service, Docker or Docker with updates. The last option allows the managing Mac to deliver signed packages over the private network.
 2. For SSH, verify the host fingerprint and run the copied setup command in Terminal. For a station without SSH, save the setup folder, copy the entire folder to the Linux computer and run `sh install.sh` there. Approve the first connection on the same private network.
@@ -103,7 +103,7 @@ In development builds Field 116 and View 34, **Sources** also shows whether Rela
 
 Open **Team** in the Mac sidebar or the Field and View toolbar. In **Users**, name your device and manage chat access. The operator role here allows a station to reserve a simulation you choose to share. Live Relay access is managed separately. In **Chat**, choose **Everyone** or select a station under **Recipients**. A receipt confirms delivery to a device. It does not show that someone has read the message. **Clear local history** removes the conversation from your device.
 
-With automatic Relay 0.8, the provisioning Mac can restrict access under **Network Map → Control access**. Turn off **All Field devices on this network** and select individual stations, or leave the selection empty for observation only. The setting applies to one radio. On Relay 0.7 select the allowed stations individually.
+On a trusted private network, Relay 0.9.18 lets Mac and Field request control of newly configured automatic radios. On Mac build 198, open **Network Map → Control access**. Turn off both network groups and select named stations, or leave all choices clear for observation only. Existing grants remain in effect. **Server 0.2.1 → Settings → Relay settings** manages the same permissions and can restrict administration to a single server. Earlier Relay versions require a server ID.
 
 On an authorized Mac or iPad, open **Operations → Vessels**, choose the Relay vessel and select **Take control**. Check the active vessel and reported operator. When handing over, verify the vessel’s condition and select **Release reservation**. Releasing control does not stop the USV or change its mode.
 
@@ -129,22 +129,22 @@ Email [post@ravenforge.no](mailto:post@ravenforge.no) for private feedback or he
 
 ## Norsk kundestøtte
 
-[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-197) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
+[Se hvordan appene fungerer sammen](https://ravenforge.no/aegir/no/) · [Ægir for Mac](https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-198) · [Field for iPad](https://apps.apple.com/app/apple-store/id6847172908?pt=118278928&ct=aegir-github&mt=8) · [View for iPhone](https://apps.apple.com/app/apple-store/id6849690946?pt=118278928&ct=aegir-github&mt=8)
 
-Veiledningen gjelder Ægir for Mac 0.1.0 (197), Field 0.1.5 og View 0.1.4. I eldre versjoner kan enkelte valg mangle.
+Veiledningen gjelder Ægir for Mac 0.1.0 (198), Field 0.1.5 og View 0.1.4. I eldre versjoner kan enkelte valg mangle.
 
 - **Ægir for Mac** samler ruteplanlegging, kartlegging, styring, telemetri, opptak og analyse. Trykk **⌘K** for å søke etter kommandoer i hele appen.
 - **Ægir Field for iPad** lar deg planlegge og styre ute på vannet. Bruk fanen **Søk** for å finne kommandoer på norsk eller engelsk. Field krever iPadOS 18 eller nyere. Direkte USB krever en kompatibel iPad med M-seriebrikke.
 - **Ægir View for iPhone** viser delte fartøy. En Mac, iPad eller kompatibel Ægir Relay må sende data fra fartøyet. iPhonen har ingen direkte tilkobling til MAVLink-radioen.
 - **Ægir Relay** er en Linux-stasjon for opptil fem USB-radioer. Hver radio kan ha egen operatør. [Oppsett av Relay](#sett-opp-relay)
 
-[Mac-bygg 197](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-197/aegir-0.1.0-197-macos-arm64.zip) er notarisert og krever Apple-chip og macOS 27.2 eller nyere. Trykk på klokken for lokal tid, Zulu eller tidsforskyvninger. Velg **Bekreft status** på fartøykortet for å registrere avstengning eller tap. Oppsettsveiledningen på Mac lenker til Linux-pakken for manuell installasjon av Relay. Panelet i Operations følger fartøyet du velger på nettverket. En pil viser fartøyets heading. En prikk betyr at heading mangler, og et nedtonet symbol viser sist kjente posisjon.
+[Mac-bygg 198](https://github.com/hbsagen/aegir-field-feedback/releases/download/mac-v0.1.0-198/aegir-0.1.0-198-macos-arm64.zip) er notarisert og krever Apple-chip og macOS 27.2 eller nyere. Trykk på klokken for lokal tid, Zulu eller tidsforskyvninger. Velg **Bekreft status** på fartøykortet for å registrere avstengning eller tap. Oppsettsveiledningen på Mac lenker til Linux-pakken for manuell installasjon av Relay. Panelet i Operations følger fartøyet du velger på nettverket. En pil viser fartøyets heading. En prikk betyr at heading mangler, og et nedtonet symbol viser sist kjente posisjon.
 
 Når du tar kontroll under **Fartøy**, blir du på samme side. Velg **Modus → AUTO · Rute om bord** for å kontrollere ruta på det armerte fartøyet i Hold. Det lokale utkastet beholdes. **Ruteplanlegging → Start rute** sammenligner utkastet med ruta om bord. Bekreft starten separat.
 
 ### Sett opp Server
 
-[Last ned Ægir Server for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/server-v0.2.0) for AMD64 eller ARM64. Kontroller SHA256SUMS og pakk ut arkivet for din maskin. Kjør `./aegir-server --demo` og åpne [den lokale flåteoversikten](http://127.0.0.1:8788/) for å utforske grensesnittet med testdata.
+[Last ned Ægir Server for Linux](https://github.com/hbsagen/aegir-field-feedback/releases/tag/server-v0.2.1) for AMD64 eller ARM64. Kontroller SHA256SUMS og pakk ut arkivet for din maskin. Kjør `./aegir-server --demo` og åpne [den lokale flåteoversikten](http://127.0.0.1:8788/) for å utforske grensesnittet med testdata.
 
 Følg README-filen i pakken for å koble til flåten. Kjør `./setup.sh` med Linux-maskinens private IPv4-adresse. Trykk Retur når du blir bedt om en nøkkel for Tailscale, og godkjenn stasjonen i nettleseren. Bruk en engangsnøkkel for observatører med Headscale. Kontroller sertifikatet og start med `docker compose up -d`. Åpne /operations med passordet i https/officer-access for å følge flåten og sende meldinger fra offisersstasjonen. Åpne /wall for storskjerm, /settings for administrasjon eller /manage for flåtegrupper og stasjoner. Serveren er valgfri og har ingen styring av fartøy. Direkte administrasjon av Relay krever godkjenning på stasjonen og versjon 0.9.4 eller nyere.
 
@@ -186,7 +186,7 @@ Velg **Hold stasjonene tilkoblet…** for å se de godkjente Relay- og Server-st
 
 ### Sett opp Relay
 
-Last ned [Relay 0.9.17](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.17) for Linux på ARMv7, ARM64 eller AMD64. Ved Docker-installasjon velger du arkitekturen til Docker-motoren. Kontroller arkivet mot SHA256SUMS. README-filen beskriver oppsett og oppgradering. Behold stasjonens identitet og private data.
+Last ned [Relay 0.9.18](https://github.com/hbsagen/aegir-field-feedback/releases/tag/relay-v0.9.18) for Linux på ARMv7, ARM64 eller AMD64. Ved Docker-installasjon velger du arkitekturen til Docker-motoren. Kontroller arkivet mot SHA256SUMS. README-filen beskriver oppsett og oppgradering. Behold stasjonens identitet og private data.
 
 1. Åpne **Nettverkskart → Legg til enhet → Legg til Relay** på Mac. Velg Linux-tjeneste, Docker eller Docker med oppdateringer. Det siste valget lar Mac-en som satte opp stasjonen, sende signerte pakker over det private nettverket.
 2. Med SSH kontrollerer du vertens fingeravtrykk og kjører den kopierte oppsettskommandoen i Terminal. Uten SSH lagrer du oppsettsmappen, kopierer hele mappen til Linux-maskinen og kjører `sh install.sh` der. Godkjenn første tilkobling på samme private nettverk.
@@ -206,7 +206,7 @@ I testbyggene Field 116 og View 34 viser **Kilder** også om Relay svarer før e
 
 Åpne **Team** i sidefeltet på Mac eller i verktøylinjen i Field og View. Under **Brukere** kan du navngi enheten og styre chattilgangen. Operatørrollen her gir en stasjon mulighet til å reservere en simulering du velger å dele. Tilgang til styring via Relay administreres separat. I **Chat** velger du **Alle** eller én stasjon fra mottakerlista. En kvittering viser at meldingen har nådd enheten. Velg **Tøm lokal historikk** for å fjerne samtalen fra enheten din.
 
-På en automatisk Relay 0.8-stasjon kan Mac-en som satte opp stasjonen, begrense styringstilgangen under **Nettverkskart → Styretillgang**. Slå av **Alle Field-enheter på dette nettverket** og velg individuelle stasjoner. La lista stå tom for kun lesetilgang. Valget gjelder én radio. På Relay 0.7 velger du stasjonene enkeltvis.
+På et privat nett med betrodde enheter kan Mac og Field be om kontroll over nye radioer på automatisk Relay 0.9.18. Åpne **Nettverkskart → Styretilgang** i Mac-bygg 198. Slå av begge nettverksgruppene og velg enkeltstasjoner, eller fjern alle valg for kun lesetilgang. Eksisterende tillatelser beholdes. Under **Server 0.2.1 → Innstillinger → Relay-innstillinger** kan du styre de samme tillatelsene og begrense administrasjonen til én server. Eldre Relay-versjoner krever en server-ID.
 
 På en godkjent Mac eller iPad åpner du **Operasjoner → Fartøy**, velger Relay-fartøyet og trykker **Ta kontroll**. Sjekk aktivt fartøy og rapportert operatør. Før overlevering kontrollerer du fartøyets tilstand og velger **Frigi reservasjon**. Fartøyet beholder den rapporterte modusen når du frigir reservasjonen.
 
